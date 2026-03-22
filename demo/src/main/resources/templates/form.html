@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>商品登録</title>
+</head>
+<body>
+
+<h1>商品登録</h1>
+
+<form action="/add" method="post" th:object="${product}">
+    名前: <input type="text" th:field="*{name}" /><br>
+    価格: <input type="number" th:field="*{price}" /><br>
+    カテゴリ: <input type="text" th:field="*{category}" /><br>
+
+    <button type="submit">登録</button>
+</form>
+
+<a href="/">戻る</a>
+
+</body>
+</html>

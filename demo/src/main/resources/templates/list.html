@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>商品一覧</title>
+</head>
+<body>
+<h1>商品一覧</h1>
+
+<a href="/new">新規追加</a>
+
+<table border="1">
+    <tr>
+        <th>名前</th>
+        <th>価格</th>
+        <th>カテゴリ</th>
+        <th>操作</th>
+    </tr>
+
+    <tr th:each="product, stat : ${products}">
+        <td th:text="${product.name}"></td>
+        <td th:text="${product.price}"></td>
+        <td th:text="${product.category}"></td>
+        <td>
+            <a th:href="@{/delete/{i}(i=${stat.index})}">削除</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
